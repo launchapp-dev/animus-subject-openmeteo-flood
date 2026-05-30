@@ -1,0 +1,80 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-openmeteo-flood"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Open-Meteo flood forecasts subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-openmeteo-flood"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "openmeteo.flood/list",
+  "openmeteo.flood/get",
+  "openmeteo.flood/schema",
+  "health/check",
+]
+subject_kinds = ["openmeteo.flood"]
+
+[[env]]
+key = "OPENMETEO_FLOOD_LATITUDE"
+description = "Optional latitude. Defaults to 59.9."
+required = false
+
+[[env]]
+key = "OPENMETEO_FLOOD_LONGITUDE"
+description = "Optional longitude. Defaults to 10.75."
+required = false
+
+[[env]]
+key = "OPENMETEO_FLOOD_LOCATION_LABEL"
+description = "Optional human-readable flood location label."
+required = false
+
+[[env]]
+key = "OPENMETEO_FLOOD_TIMEZONE"
+description = "Optional timezone. Defaults to auto."
+required = false
+
+[[env]]
+key = "OPENMETEO_FLOOD_FORECAST_DAYS"
+description = "Optional flood forecast days from 0 to 210. Defaults to 3."
+required = false
+
+[[env]]
+key = "OPENMETEO_FLOOD_PAST_DAYS"
+description = "Optional past days from 0 to 92. Defaults to 0."
+required = false
+
+[[env]]
+key = "OPENMETEO_FLOOD_CELL_SELECTION"
+description = "Optional grid-cell selection. Defaults to nearest."
+required = false
+
+[[env]]
+key = "OPENMETEO_FLOOD_API_URL"
+description = "Optional Open-Meteo Flood API base URL. Defaults to https://flood-api.open-meteo.com/v1."
+required = false
+
+[[env]]
+key = "OPENMETEO_FLOOD_LOCAL_QUERY"
+description = "Optional local text query applied to flood forecasts after fetch."
+required = false
+
+[[env]]
+key = "OPENMETEO_FLOOD_LIMIT"
+description = "Optional maximum flood forecast count from 1 to 210. Defaults to forecast days."
+required = false
+
+[[env]]
+key = "OPENMETEO_FLOOD_API_KEY"
+description = "Optional Open-Meteo commercial API key."
+required = false
+sensitive = true
